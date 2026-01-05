@@ -2,7 +2,6 @@
 
 This tutorial will walk you through installing Python using Miniconda, a lightweight Python installer that is free for non-commercial purposes.
 
-[TOC]
 
 ## 1. Why Miniconda?
 
@@ -13,14 +12,26 @@ Python is widely used in scientific research. The Conda ecosystem, which include
 1. Go to the [Miniconda installation page](https://www.anaconda.com/docs/getting-started/miniconda/main) (you will need to enter an email) or directly to the Miniconda repository at https://repo.anaconda.com/miniconda/
 2. Download the installer for your operating system (Windows, macOS, or Linux).
 
-#### On windows
+### Installing on Windows
 
-3. Run the downloaded `.exe` file and follow the on-screen instructions.
+Run the downloaded `.exe` file and follow the on-screen instructions.
 
-#### On macOS/Linux
+### Installing on Linux
 
-3. If you downloaded the `.pkg` file (Graphical installer only on macOS) run the file and follow the on-screen instructions.
-3.  If you downloaded the `.sh` file, open a terminal and run one of the following commands:
+If you have downloaded the `.sh` file, open a terminal window in the same directory and run the following command:
+
+```bash
+# e.g. Linux x86
+bash Miniconda3-latest-Linux-x86_64.sh
+```
+
+Follow the prompts on the installer screens. Close and then re-open your terminal window to make the changes take effect.
+
+### Installing on macOS
+
+If you downloaded the `.pkg` file (Graphical installer only on macOS) run the file and follow the on-screen instructions.
+
+If you downloaded the `.sh` file, open a terminal and run one of the following commands:
 
 ```bash
 # macOS Apple silicon
@@ -34,18 +45,6 @@ mkdir -p ~/miniconda3
 curl https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o ~/miniconda3/miniconda.sh
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
 rm ~/miniconda3/miniconda.sh
-
-# Linux x86
-mkdir -p ~/miniconda3
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
-bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-rm ~/miniconda3/miniconda.sh
-
-# Linux ARM64
-mkdir -p ~/miniconda3
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh -O ~/miniconda3/miniconda.sh
-bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-rm ~/miniconda3/miniconda.sh
 ```
 
 More details on installing Miniconda here: https://www.anaconda.com/docs/getting-started/miniconda/install
@@ -54,13 +53,13 @@ More details on installing Miniconda here: https://www.anaconda.com/docs/getting
 
 ## 3. Setting up the Conda environment
 
-After installing Miniconda, open the **Anaconda Prompt** (on Windows) or a terminal and write `conda activate`(on macOS/Linux). You should see something like (the path may vary depending on the file system of your operating system):
+After installing Miniconda, open the *Anaconda Prompt* if you are using Windows, or a terminal if you are using macOS or Linux, and enter the command `conda activate`. You should then see something like this (the path may vary depending on your operating system's file system and your username):
 
 ```
 (base) C:\Users\Marco>
 ```
 
-The `(base)` prefix indicates that the base environment is active. Avoid installing packages in the `base` environment at all cost. Instead, I advise you to create a general Python environment for scientific research. I usually call this one `main` as it is the environment I use most often and to differentiate it from the other ad hoc environments I have for particular purposes. Call it whatever you like, though.
+The `(base)` prefix indicates that the base environment is active. Avoid installing scientific packages in the `base` environment at all costs. Instead, **I recommend creating a dedicated Python environment for scientific research**. I usually call this one `main` as it is the environment I use most often and to differentiate it from the other ad hoc environments I have for particular purposes. Call it whatever you like, though.
 
 ### Step 1: Update Conda
 
@@ -113,12 +112,12 @@ Conda will resolve dependencies and install the packages.
 > [!TIP]
 > **Which data science dependencies do I usually install as a minimum?**
 >
-> - Numpy: This is a core package for scientific computing in Python and the standard representation for numerical data in Python. 
-> - Scipy: Meaning Scientific Python, this library provides some fundamental algorithms for common scientific tasks such as optimization, signal processing, statistics, and more.
-> - Pandas: This is Python's default library for manipulating tabular-like data.
-> - Matplotlib: This is the standard data visualisation tool in Python. It allows the creation of static, animated and interactive visualisations. 
-> - Jupyter lab: This is the web-based interactive development environment for Jupyter notebooks.
-> - openpyxl: a Python library to read/write Excel xlsx/xlsm/xltx/xltm files.
+> - **Numpy**: This is a core package for scientific computing in Python and the standard representation for numerical data in Python. 
+> - **SciPy**: Meaning Scientific Python, this library provides some fundamental algorithms for common scientific tasks such as optimization, signal processing, statistics, and more.
+> - **Pandas**: This is Python's default library for manipulating tabular-like data.
+> - **Matplotlib**: This is the standard data visualisation tool in Python. It allows the creation of static, animated and interactive visualisations. 
+> - **Jupyter lab**: This is the web-based interactive development environment for Jupyter notebooks.
+> - **openpyxl**: a Python library to read/write Excel xlsx/xlsm/xltx/xltm files.
 > 
 > So that by default I use: `conda install numpy scipy pandas matplotlib jupyterlab openpyxl`
 
@@ -126,7 +125,7 @@ Conda will resolve dependencies and install the packages.
 
 ### 4.1 Listing, installing, removing and updating packages
 
-```markdown
+```bash
 # list all Python packages and the versions installed in a specific environment:
 conda list
 
@@ -151,7 +150,7 @@ conda clean --all
 
 Conda environments let you isolate different sets of packages and Python versions. This is useful for testing, reproducibility, and avoiding conflicts. For example, you can use them to test a script on different versions of Python, or to maintain separate scientific libraries that may be compatible with different versions of Python.
 
-```markdown
+```bash
 # Create a new environment with the latest Python version
 conda create --name myenv python
 
@@ -168,22 +167,20 @@ conda env list
 conda env remove --name myenv
 ```
 
-More info here: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
-
 > [!TIP]
 > You can use `-n` instead of `--name` for brevity.
 
-
+More info here: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
 
 ### 4.3 Using Packages from Other Channels
 
-Sometimes, a package is not available in the default Conda channel. This is usually done using `pip`, which is the general **P**ython’s **i**nstaller **p**ackage or the channel `conda-forge`, a community-maintained collection of Conda packages.
+At some point, you will most likely encounter a library, whether scientific or otherwise, that is not in the default Conda repository. The two most common Python repositories are `pip`, which is the general **P**ython’s **i**nstaller **p**ackage and the channel `conda-forge`, a community-maintained collection of Conda packages. 
 
 #### Case 1: using pip (Python’s package installer)
 
 ```markdown
 # Create and activate a new environment (check the compatible Python version in the repository)
-conda create --name customenv python
+conda create --name custom_name python
 conda activate customenv
 
 # Install using pip and follow developer instructions
@@ -198,12 +195,16 @@ pip install <package-name>
 To install packages from the _conda-forge_ community channel, you must first activate it:
 
 ```markdown
-# Append conda-forge to the list of channels (recommended)
+# Append conda-forge to the list of channels (recommended way)
 conda config --append channels conda-forge
 ```
 
 > [!CAUTION]
-> Most online tutorials will include the following line to enable the _conda-forge_ channel: ``conda config --add channels conda-forge``. **I advise you not to do this**. Using `-add` gives `conda-forge` higher priority than the default channel, which can lead to unexpected upgrades and conflicts in other environments. **Always use** ``--append``.
+> Most online tutorials will include the following line to enable the _conda-forge_ channel:
+>
+> ``conda config --add channels conda-forge``
+>
+> **I recommend not to do this**. Using `-add` gives `conda-forge` higher priority to the conda-forge channel over the default conda, which can lead to unexpected upgrades and conflicts in other environments. **Better use** ``--append``.
 
 To check and reset channel priorities:
 
