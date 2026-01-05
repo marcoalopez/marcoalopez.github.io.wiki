@@ -31,16 +31,16 @@ Follow the prompts on the installer screens. Close and then re-open your termina
 
 If you downloaded the `.pkg` file (Graphical installer only on macOS) run the file and follow the on-screen instructions.
 
-If you downloaded the `.sh` file, open a terminal and run one of the following commands:
+Alternatively you can open the terminal window and run the following commands:
 
 ```bash
-# macOS Apple silicon
+# for macOS Apple silicon
 mkdir -p ~/miniconda3
 curl https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -o ~/miniconda3/miniconda.sh
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
 rm ~/miniconda3/miniconda.sh
 
-# macOS Intel
+# for macOS Intel
 mkdir -p ~/miniconda3
 curl https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o ~/miniconda3/miniconda.sh
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
@@ -51,9 +51,9 @@ More details on installing Miniconda here: https://www.anaconda.com/docs/getting
 
 
 
-## 3. Setting up the Conda environment
+## 3. Setting up a Conda environment
 
-After installing Miniconda, open the *Anaconda Prompt* if you are using Windows, or a terminal if you are using macOS or Linux, and enter the command `conda activate`. You should then see something like this (the path may vary depending on your operating system's file system and your username):
+After installing Miniconda, open the *Anaconda Prompt*, if you are using Windows, or the terminal, if you are using macOS or Linux, and enter the command `conda activate`. You should then see something like this (the path may vary depending on your operating system's file system and your username):
 
 ```
 (base) C:\Users\Marco>
@@ -72,7 +72,7 @@ conda update conda
 > [!TIP]
 > Run this command regularly to keep Conda up to date.
 
-### Step 2: Create a Conda Environment
+### Step 2: Create a new Conda Environment
 
 Create a new environment with the latest version of Python in the Conda repository:
 
@@ -170,36 +170,48 @@ conda env remove --name myenv
 > [!TIP]
 > You can use `-n` instead of `--name` for brevity.
 
-More info here: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+More info: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
 
 ### 4.3 Using Packages from Other Channels
 
-At some point, you will most likely encounter a library, whether scientific or otherwise, that is not in the default Conda repository. The two most common Python repositories are `pip`, which is the general **P**ython’s **i**nstaller **p**ackage and the channel `conda-forge`, a community-maintained collection of Conda packages. 
+At some point, you will most likely encounter a library, whether scientific or otherwise, that is not in the default Conda repository. The two most common Python repositories are `pip`, which is the general **P**ython’s **i**nstaller **p**ackage and the `conda-forge` repository, a community-maintained collection of Conda packages. 
 
 #### Case 1: using pip (Python’s package installer)
 
-```markdown
-# Create and activate a new environment (check the compatible Python version in the repository)
-conda create --name custom_name python
-conda activate customenv
+Let's imagine we want to install the the Python library ``pywerami``. According to the instructions on the developer's website https://github.com/ondrolexa/pywerami, this program must be installed using the pip command: ``pip install pywerami[pyqt6]``. Let's take a look at how to do this step by step: 
 
-# Install using pip and follow developer instructions
-pip install <package-name>
+```bash
+# Create a new environment
+# According to the developer's instructions, it will
+# be necessary to install the following dependencies first
+# python, pyqt, numpy, matplotlib, scipy, and pip.
+conda create --name pywerami python pyqt numpy matplotlib scipy pip
+
+# activate the environment
+conda activate pywerami
+
+# Install pywerami using
+pip install pywerami
+
+# run the program
+pywerami
 ```
 
 > [!CAUTION]
-> You should never use pip to install packages into the Python environments that you use for general purposes, as the parallel use of conda and pip may cause compatibility issues between different versions of the environment. **Use `pip` only in isolated environments to avoid compatibility issues**.
+> You should never use `pip` to install packages into the Python environments that you use for general purposes, as the parallel use of conda and pip may cause compatibility issues between different versions of the environment. **Use `pip` only in isolated environments to avoid compatibility issues**.
 
-#### Case 2: using Conda-forge (community-maintained channel)
+#### Case 2: using Conda-forge (community-maintained repository)
 
-To install packages from the _conda-forge_ community channel, you must first activate it:
+To install packages from the _conda-forge_ community repository, you must first activate it:
 
-```markdown
+```bash
 # Append conda-forge to the list of channels (recommended way)
 conda config --append channels conda-forge
 ```
 
-> [!CAUTION]
+The process will then be the same as for installing a package from the official Conda repository. With the above instruction, if a library or package cannot be found in the official Conda repository, it will be searched for in the Conda-forge repository.
+
+> [!WARNING]
 > Most online tutorials will include the following line to enable the _conda-forge_ channel:
 >
 > ``conda config --add channels conda-forge``
@@ -208,7 +220,7 @@ conda config --append channels conda-forge
 
 To check and reset channel priorities:
 
-```markdown
+```bash
 # Show current channels
 conda config --show channels
 
@@ -225,15 +237,13 @@ conda config --append channels conda-forge
 
 ### 4.4 Sharing and Reproducing Environments with `environment.yml`
 
-A Conda environment can be saved and shared using an `environment.yml` file. This file lists all packages and their versions, making it easy to recreate the same environment on another machine or share it with collaborators. A YALM (.yml) file is simply a plain text file that looks like this:
+A Conda environment can be saved and shared using an `environment.yml` file. This file lists all packages and their versions, making it easy to share it with collaborators and recreate the same environment on another machine. A YALM (.yml) file is simply a plain text file that looks like this:
 
 ![image-20221215134600921](https://github.com/marcoalopez/Python_course/blob/main/img/image-20221215134600921.png?raw=true)
 
 #### Creating an `environment.yml` File
 
-To export the current environment:
-
-```markdown
+```bash
 # Activate the environment you want to export
 conda activate myenv
 
@@ -247,7 +257,7 @@ This creates a file named `environment.yml` in your current directory.
 
 To recreate an environment from an `environment.yml` file:
 
-```markdown
+```bash
 # Run this command in the directory containing the file
 conda env create -f environment.yml
 ```
